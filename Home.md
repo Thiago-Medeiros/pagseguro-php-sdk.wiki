@@ -21,6 +21,11 @@ A biblioteca PagSeguro em PHP é um conjunto de classes de domínio que facilita
     - Criar autorização com sugestão:
         - [Empresarial](ModeloAplicaoCriarAutorizacaoEmpresarial)
         - [Vendedor](ModeloAplicaoCriarAutorizacaoVendedor)
+    - Buscar authorizações:
+        - [Por código](ModeloAplicacaoBuscaPorCodigo)
+        - [Por data](ModeloAplicacaoBuscaPorData)
+        - [Por notificação](ModeloAplicacaoBuscaPorCodigoDeNotificacao.md)
+        - [Por referência](ModeloAplicacaoBuscaPorReferencia.md)
 - Notificações
 - Recorrência
     - Padrão
