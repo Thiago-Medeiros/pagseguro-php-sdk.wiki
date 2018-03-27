@@ -31,6 +31,4 @@ try {
     die($e->getMessage());
 }
 
-print_r($response);
-
 ```
