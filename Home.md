@@ -9,9 +9,9 @@ A biblioteca PagSeguro em PHP é um conjunto de classes de domínio que facilita
 
 - Configuração
 - Checkout
-    - [Padrão](checkout/Padrao.md)
-    - [Lightbox](Padrao.md)
-    - [Recorrência](Padrao)
+    - [Padrão](CheckoutPadrao)
+    - Lightbox
+    - Recorrência
     - Transparante
         - Cartão de crédito
         - Débito On-Line
