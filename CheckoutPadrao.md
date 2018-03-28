@@ -1,5 +1,10 @@
 # Checkout Padrão
 
+Class Payment
+
+* Full name: [\PagSeguro\Domains\Requests\Payment](DomainsRequestPayment)
+* Parent class: \PagSeguro\Domains\Requests\Checkout\Payment\Request
+
 ## Exemplo
 ```php
 
