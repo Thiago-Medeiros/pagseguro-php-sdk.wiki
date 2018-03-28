@@ -26,23 +26,23 @@ composer require pagseguro/pagseguro-php-sdk
 - Configuração
 - Checkout
     - [Padrão](CheckoutPadrao)
-    - [Lightbox](CheckoutLightbox)
-    - [Recorrência](CheckoutPreApproval)
+    - Lightbox
+    - Recorrência
     - Transparante
         - Cartão de crédito
         - Débito On-Line
         - Boleto
         - Recorrência
 - Modelo de Aplicação
-    - [Criar autorização](ModeloAplicaoCriarAutorizacao)
+    - Criar autorização
     - Criar autorização com sugestão:
-        - [Empresarial](ModeloAplicaoCriarAutorizacaoEmpresarial)
-        - [Vendedor](ModeloAplicaoCriarAutorizacaoVendedor)
+        - Empresarial
+        - Vendedor
     - Buscar authorizações:
-        - [Por código](ModeloAplicacaoBuscaPorCodigo)
-        - [Por data](ModeloAplicacaoBuscaPorData)
-        - [Por notificação](ModeloAplicacaoBuscaPorCodigoDeNotificacao.md)
-        - [Por referência](ModeloAplicacaoBuscaPorReferencia.md)
+        - Por código
+        - Por data
+        - Por notificação
+        - Por referência
 - Notificações
 - Recorrência
     - Padrão
