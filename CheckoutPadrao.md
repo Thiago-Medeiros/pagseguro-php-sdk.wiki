@@ -1,4 +1,4 @@
-    # Checkout Padrão
+# Checkout Padrão
 
 Para iniciar uma requisição de pagamento, você precisa fazer uma chamada à API de Pagamentos do PagSeguro informando os
 dados do pagamento. Esta requisição cria um código identificador e, com este código, você pode direcionar o comprador
