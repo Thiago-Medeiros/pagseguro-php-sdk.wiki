@@ -6,23 +6,6 @@ A biblioteca PagSeguro em PHP é um conjunto de classes de domínio que facilita
 das funcionalidades que o PagSeguro oferece na forma de APIs. Com a biblioteca instalada e configurada, você pode
 facilmente integrar funcionalidades como:
 
-
-## Requisitos
-
- - [PHP] 5.4.27+ || 5.5+ || 5.6+
- - [SPL]
- - [cURL]
- - [SimpleXml]
- - [Composer]
- 
-## Instalação
-
-```
-composer require pagseguro/pagseguro-php-sdk
-```
-
-### Funcionalidades
-
 - Configuração
 - Checkout
     - [Padrão](CheckoutPadrao)
