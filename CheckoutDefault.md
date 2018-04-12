@@ -1,19 +1,7 @@
-# Checkout Padrão
+# Checkout: Redirecionamento
 
-Para iniciar uma requisição de pagamento, você precisa fazer uma chamada à API de Pagamentos do PagSeguro informando os
-dados do pagamento. Esta requisição cria um código identificador e, com este código, você pode direcionar o comprador
-para o site do PagSeguro, onde ele realizará o pagamento.
-
-## Abstração da chamada à API  
-
-Class Payment
-
-* Full name: [\PagSeguro\Domains\Requests\Payment](DomainsRequestPayment)
-
-
-### Exemplo
+## Exemplo
 ```php
-
 $payment = new \PagSeguro\Domains\Requests\Payment();
 
 /**
@@ -60,7 +48,8 @@ $payment->setShipping()->setType()->instance($shippingType);
 /**
  * Lista de itens contidos na transação. O número de itens sob este elemento corresponde ao valor de itemCount.
  *
- * @var array $items \PagSeguro\Domains\Item
+ * @var \PagSeguro\Domains\Item $item
+ * @var array $items
  */
 $items = [$item];
 
@@ -190,6 +179,10 @@ $payment->acceptPaymentMethod()->name(\PagSeguro\Enum\PaymentMethod\Name::DEBITO
  */
 $payment->excludePaymentMethod()->group(\PagSeguro\Enum\PaymentMethod\Group::BOLETO);
 
+/*
+ * Após realizar uma chamada com sucesso, você deve direcionar o comprador para o fluxo de
+ * pagamento, usando a url de pagamento retornado.
+ */
 try {
     /** @var \PagSeguro\Domains\Requests\Payment $payment */
     $response = $payment->register(
@@ -199,6 +192,4 @@ try {
 } catch (Exception $e) {
     die($e->getMessage());
 }
-
 ```
-

@@ -1,47 +1,128 @@
-# Checkout Padrão
+# Checkout: Lightbox
+
+> Este modelo permite que todo o processo de pagamento seja feito em um lightbox que se sobrepõe ao site do vendedor.
 
 ## Exemplo
 ```php
-
 $payment = new \PagSeguro\Domains\Requests\Payment();
 
-$payment->addItems()->withParameters(
-    '0001',
-    'Notebook prata',
-    2,
-    130.00
-);
-
-$payment->setCurrency('BRL');
-
-$payment->setExtraAmount(11.5);
-
-$payment->setReference($reference);
-
-$payment->setRedirectUrl($redirectUrl);
-
-$payment->setNotificationUrl($noficationUrl);
-
-/*
- * Customer info
+/**
+ * Nome completo do comprador. Especifica o nome completo do comprador que está realizando o pagamento. Este campo é
+ * opcional e você pode enviá-lo caso já tenha capturado os dados do comprador em seu sistema e queira evitar que ele
+ * preencha esses dados novamente no PagSeguro.
+ *
+ * Presença: Opcional.
+ * Tipo: Texto.
+ * Formato: No mínimo duas sequências de caracteres, com o limite total de 50 caracteres.
+ *
+ * @var string $senderName
  */
-$payment->setSender()->setName('John Doe');
-$payment->setSender()->setEmail('john@doe.com');
+$payment->setSender()->setName($senderName);
+
+/**
+ * E-mail do comprador. Especifica o e-mail do comprador que está realizando o pagamento. Este campo é opcional e você
+ * pode enviá-lo caso já tenha capturado os dados do comprador em seu sistema e queira evitar que ele preencha esses
+ * dados novamente no PagSeguro.
+ *
+ * Presença: Opcional.
+ * Tipo: Texto.
+ * Formato: um e-mail válido (p.e., usuario@site.com.br), com no máximo 60 caracteres.
+ *
+ * @var string $senderEmail
+ */
+$payment->setSender()->setEmail($senderEmail);
 
 /** @var \PagSeguro\Domains\Phone $phone */
 $payment->setSender()->setPhone()->instance($phone);
+
 /** @var \PagSeguro\Domains\Document $document */
 $payment->setSender()->setDocument()->instance($document);
 
-/*
- * Shipping info
- */
 /** @var \PagSeguro\Domains\Address $address */
 $payment->setShipping()->setAddress()->instance($address);
-$payment->setShipping()->setCost()->withParameters(20.00);
-$payment->setShipping()->setType()->withParameters(\PagSeguro\Enum\Shipping\Type::SEDEX);
+
+/** @var \PagSeguro\Domains\ShippingCost $shippingCost */
+$payment->setShipping()->setCost()->instance($shippingCost);
+
+/** @var \PagSeguro\Domains\ShippingType $shippingType */
+$payment->setShipping()->setType()->instance($shippingType);
+
+/**
+ * Lista de itens contidos na transação. O número de itens sob este elemento corresponde ao valor de itemCount.
+ *
+ * @var \PagSeguro\Domains\Item $item
+ * @var array $items
+ */
+$items = [$item];
+
+$payment->setItems($items);
+
+/**
+ * Moeda utilizada. Indica a moeda na qual o pagamento será feito. No momento, a única opção disponível é BRL (Real).
+ *
+ * Presença: Obrigatória.
+ * Tipo: Texto.
+ * Formato: Case sensitive. Somente o valor BRL é aceito.
+ *
+ * @var string $currency
+ */
+$payment->setCurrency($currency);
+
+/**
+ * Valor extra. Especifica um valor extra que deve ser adicionado ou subtraído ao valor total do pagamento. Esse valor
+ * pode representar uma taxa extra a ser cobrada no pagamento ou um desconto a ser concedido, caso o valor seja
+ * negativo.
+ *
+ * Presença: Opcional.
+ * Tipo: Número.
+ * Formato: Decimal (positivo ou negativo), com duas casas decimais separadas por ponto (p.e., 1234.56 ou -1234.56),
+ * maior ou igual a -9999999.00 e menor ou igual a 9999999.00. Quando negativo, este valor não pode ser maior ou igual
+ * à soma dos valores dos produtos.
+ *
+ * @var string $extraAmount
+ */
+$payment->setExtraAmount($extraAmount);
+
+/**
+ * Código de referência. Define um código para fazer referência ao pagamento. Este código fica associado à transação
+ * criada pelo pagamento e é útil para vincular as transações do PagSeguro às vendas registradas no seu sistema.
+ *
+ * Presença: Opcional.
+ * Tipo: Texto.
+ * Formato: Livre, com o limite de 200 caracteres.
+ *
+ * @var string $reference
+ */
+$payment->setReference($reference);
+
+/**
+ * URL de redirecionamento após o pagamento. Determina a URL para a qual o comprador será redirecionado após o final do
+ * fluxo de pagamento. Este parâmetro permite que seja informado um endereço de específico para cada pagamento
+ * realizado.
+ *
+ * Presença: Opcional.
+ * Tipo: Texto.
+ * Formato: Uma URL válida, com limite de 255 caracteres.
+ *
+ * @var string $redirectUrl
+ */
+$payment->setRedirectUrl($redirectUrl);
+
+/**
+ * URL para envio de notificações sobre o pagamento. Determina a URL para a qual o PagSeguro enviará os códigos de
+ * notificação relacionados ao pagamento. Toda vez que houver uma mudança no status da transação e que demandar sua
+ * atenção, uma nova notificação será enviada para este endereço.
+ *
+ * Presença: Opcional.
+ * Tipo: Texto.
+ * Formato: Uma URL válida, com limite de 255 caracteres.
+ *
+ * @var string $notificationUrl
+ */
+$payment->setNotificationUrl($notificationUrl);
 
 /*
+ * ???
  * Custom info
  */
 $payment->addParameter()->withParameters('itemId', '0003')->index(3);
@@ -50,6 +131,7 @@ $payment->addParameter()->withParameters('itemQuantity', '1')->index(3);
 $payment->addParameter()->withParameters('itemAmount', '200.00')->index(3);
 
 /*
+ * ???
  * Set discount by payment method
  */
 $payment->addPaymentMethod()->withParameters(
@@ -59,6 +141,7 @@ $payment->addPaymentMethod()->withParameters(
 );
 
 /*
+ * ???
  * Set max installments without fee
  */
 $payment->addPaymentMethod()->withParameters(
@@ -68,6 +151,7 @@ $payment->addPaymentMethod()->withParameters(
 );
 
 /*
+ * ???
  * Set max installments
  */
 $payment->addPaymentMethod()->withParameters(
@@ -77,6 +161,7 @@ $payment->addPaymentMethod()->withParameters(
 );
 
 /*
+ * ???
  * Set accepted payments methods group
  */
 $payment->acceptPaymentMethod()->groups(
@@ -85,11 +170,13 @@ $payment->acceptPaymentMethod()->groups(
 );
 
 /*
+ * ???
  * Set accepted payments methods
  */
 $payment->acceptPaymentMethod()->name(\PagSeguro\Enum\PaymentMethod\Name::DEBITO_ITAU);
 
 /*
+ * ???
  * Exclude accepted payments methods group
  */
 $payment->excludePaymentMethod()->group(\PagSeguro\Enum\PaymentMethod\Group::BOLETO);
@@ -105,28 +192,29 @@ try {
     die($e->getMessage());
 }
 
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<?php if (\PagSeguro\Configuration\Configure::getEnvironment()->getEnvironment() == "sandbox") {
+    ?>
+        <!--Para integração em ambiente de testes no Sandbox use este link-->
+        <script type="text/javascript"
+                src="https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.lightbox.js">
+        </script>
+<?php
+} else {
+?>
+        <!--Para integração em ambiente de produção use este link-->
+        <script type="text/javascript"
+                src="https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.lightbox.js">
+        </script>
+<?php
+} ?>
+</head>
+<body>
+<!-- A irá exibir o modal para pagamento -->
+<script>PagSeguroLightbox(<?= $response->getCode() ?>);</script>
+</body>
+</html>
 ```
-Para exibir o lightbox é necessário utilizar funções em javascript como descrito abaixo:
-
-A integração com o Checkout Lightbox ocorre através de uma API JavaScript, portanto o passo seguinte é importar na página de pagamento o seguinte JavaScript:
-
-
-```jsx
-
-    <script type="text/javascript"
-        src="https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.lightbox.js">
-    </script>
-
-```
-
-Esse JavaScript possui o método PagSeguroLightbox que inicia o processo de pagamento.
-
-Neste passo você encaminhará os dados do seu checkout como os dados dos produtos, dados do cliente e informações sobre a entrega. Para isso você utilizará o código de checkout obtido na chamada à API de Pagamentos. Esse código pode ser passado por parâmetro String ou em formato JSON. Veja os exemplos abaixo:
-
-```jsx
-
-    PagSeguroLightbox(CODIGO_GERADO_PELO_PHP);
-
-```
-
-[mais detalhes sobre as funções javascript](https://devpagseguro.readme.io/docs/checkout-web-usando-a-tela-do-pagseguro#section-lightbox)

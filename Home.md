@@ -8,56 +8,55 @@ facilmente integrar funcionalidades como:
 
 - Configuração
 - Checkout
-    - [Padrão](CheckoutPadrao)
-    - Lightbox
-    - Recorrência
+    - [Padrão](CheckoutDefault)
+    - [Lightbox](CheckoutLightbox)
+    - [Recorrência](CheckoutDefaultPreApproval)
     - Transparante
-        - Cartão de crédito
-        - Débito On-Line
-        - Boleto
-        - Recorrência
+        - [Cartão de crédito](DirectCheckoutCreditCard)
+        - [Débito On-Line](DirectCheckoutOnlineDebit)
+        - [Boleto](DirectCheckoutBoleto)
+        - [Recorrência](DirectPreApprovalAccession)
 - Modelo de Aplicação
-    - Criar autorização
-    - Criar autorização com sugestão:
-        - Empresarial
-        - Vendedor
+    - [Criar autorização](AuthorizationCreate)
+    - Criar autorização com sugestão de cadastro:
+        - [Empresarial](AuthorizationCreateCompany)
+        - [Vendedor](AuthorizationCreateSeller)
     - Buscar authorizações:
-        - Por código
-        - Por data
-        - Por notificação
-        - Por referência
+        - [Por código](AuthorizationSearchByCode)
+        - [Por data](AuthorizationSearchByDate)
+        - [Por notificação](AuthorizationSearchByNotification)
+        - [Por referência](AuthorizationSearchByReference)
 - Notificações
+    - [Autorização](NotificationsAuthorization)
+    - [Recorrência](NotificationsPreApproval)
+    - [Transação](NotificationsTransaction)
 - Recorrência
     - Padrão
-        - Criar
-        - Carregar
-        - Cancelar
+        - [Criar](PreApprovalCreate)
+        - [Pagamento](PreApprovalCharge)
+        - [Cancelar](PreApprovalCancel)
         - Buscar
-            - Por código
-            - Por data
-            - Por intervalo de dias
-            - Por código de notificação
+            - [Por código](PreApprovalSearchByCode)
+            - [Por data](PreApprovalSearchByDate)
+            - [Por intervalo de dias](PreApprovalSearchByInterval)
+            - [Por código de notificação](PreApprovalSearchByNotification)
     - Transparente
         - Plano
-            - Aderir
-            - Criar
-            - Cancelar
+            - [Aderir](DirectPreApprovalAccession)
+            - [Criar](DirectPreApprovalCreatePlan)
         - Adesão
-            - Alterar meio de pagamento
-            - Alterar status
-            - Cancelar
-            - Criar desconto
+            - [Alterar meio de pagamento](DirectPreApprovalChangePayment)
+            - [Alterar status](DirectPreApprovalStatus)
+            - [Cancelar](DirectPreApprovalCancel)
+            - [Criar desconto](DirectPreApprovalDiscount)
         - Buscar
-            - Ordens de pagamento
-            - Por data
-            - Por código
-            - Por código de notificação
-            - Por status
+            - [Ordens de pagamento](DirectPreApprovalQueryPaymentOrders)
+            - [Por data](DirectPreApprovalQuery)
+            - [Por código de notificação](DirectPreApprovalQueryNotifications)
 - Transações
-    - Buscar por código
-    - Buscar por data
-    - Buscar por referência
-    - Buscar por referência
-    - Buscar por abandonadas
-    - Cancelar
-    - Estornar
+    - [Buscar por código](TransactionsSearchByCode)
+    - [Buscar por data](TransactionsSearchByDate)
+    - [Buscar por referência](TransactionsSearchByReference)
+    - [Buscar por abandonadas](TransactionsSearchAbandoned)
+    - [Cancelar](TransactionsCancel)
+    - [Estornar](TransactionsRefund)
