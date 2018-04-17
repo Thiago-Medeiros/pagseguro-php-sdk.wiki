@@ -1,4 +1,4 @@
-# Notficações: Transações
+# Notificações: Transações
 
 ## Exemplo
 ```php

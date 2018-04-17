@@ -1,4 +1,4 @@
-# Checkout: Redirecionamento
+# Recorrência transparente: Alterar Meio de Pagamento
 
 > Durante a vigência de uma adesão ativa é possível atualizar os dados de pagamento da adesão.
 

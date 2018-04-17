@@ -1,4 +1,4 @@
-# Notficações: Autorizações
+# Notificações: Autorizações
 
 ## Exemplo
 ```php

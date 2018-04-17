@@ -1,4 +1,4 @@
-# Notficações: Recorrência
+# Notificações: Recorrência
 
 ## Exemplo
 ```php

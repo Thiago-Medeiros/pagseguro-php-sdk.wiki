@@ -1,4 +1,4 @@
-# Recorrência transparente: Consultar notificações
+# Recorrência transparente: Consultar Notificações
 
 >  A API de Notificações pode lhe enviar mensagens a cada mudança de status ocorrida em alguma recorrência.
 Para consultar os dados da recorrência em questão, utilize este método

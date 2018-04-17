@@ -1,4 +1,4 @@
-# Recorrência transparente: Retentativa de pagamento
+# Recorrência transparente: Retentativa de Pagamento
 
 >  Para uma Ordem de Pagamento que não tenha sido cobrada com sucesso, pode-se solicitar a retentativa de cobrança através deste serviço. Isto irá gerar uma nova transação para esta Ordem de Pagamento.
 A geração da cobrança não é instantânea, a chamada ao serviço irá colocar a ordem de pagamento em uma fila de retentativas.

@@ -1,6 +1,6 @@
 # Transações: Estorno e Estorno Parcial
 
-> Utilizado quando a transação encontra-se com status Paga, Disponível ou Em disputa e o valor total da transação será devolvido ao comprador. Lembrando que o limite para estorno de transações é de 90 dias.
+> Utilizado quando a transação encontra-se com status Paga, Disponível ou Em disputa e o valor total/parcial da transação será devolvido ao comprador. Lembrando que o limite para estorno de transações é de 90 dias.
 
 ## Exemplo
 ```php

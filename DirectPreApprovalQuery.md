@@ -1,4 +1,4 @@
-# Recorrência transparente: Consultar
+# Recorrência transparente: Consultar por Data
 
 > Esta consulta possibilita o acesso aos dados de todas as recorrências criadas dentro do intervalo de datas fornecido como parâmetro. Note que a consulta não retorna resultados para datas anteriores a 6 (seis) meses da data atual.
 

@@ -1,4 +1,4 @@
-# Recorrência transparente: cancelamento de adesão
+# Recorrência transparente: Cancelamento de Adesão
 
 > Com este serviço é possível solicitar o cancelamento de uma adesão. Note que, para o cancelamento ser efetuado, é necessário que a adesão esteja ativa (status A).
 

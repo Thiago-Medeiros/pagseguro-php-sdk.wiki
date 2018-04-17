@@ -11,7 +11,7 @@ facilmente integrar funcionalidades como:
     - [Padrão](CheckoutDefault)
     - [Lightbox](CheckoutLightbox)
     - [Recorrência](CheckoutDefaultPreApproval)
-    - Transparante
+    - Transparente
         - [Cartão de crédito](DirectCheckoutCreditCard)
         - [Débito On-Line](DirectCheckoutOnlineDebit)
         - [Boleto](DirectCheckoutBoleto)
@@ -21,7 +21,7 @@ facilmente integrar funcionalidades como:
     - Criar autorização com sugestão de cadastro:
         - [Empresarial](AuthorizationCreateCompany)
         - [Vendedor](AuthorizationCreateSeller)
-    - Buscar authorizações:
+    - Buscar autorizações:
         - [Por código](AuthorizationSearchByCode)
         - [Por data](AuthorizationSearchByDate)
         - [Por notificação](AuthorizationSearchByNotification)
