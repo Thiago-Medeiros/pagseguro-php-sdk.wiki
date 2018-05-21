@@ -56,8 +56,8 @@ $authorization->setNotificationUrl($notificationUrl);
  *
  * Valores aceitos:
  * CREATE_CHECKOUTS - A aplicação poderá direcionar compradores para o PagSeguro e intermediar pagamentos
- * RECEIVE_TRANSACTION_NOTIFICATIONS - A aplicação poderá receber e consultar notificações das transações que ela
- * intermediou SEARCH_TRANSACTIONS - A aplicação poderá consultar as transações que ela intermediou
+ * RECEIVE_TRANSACTION_NOTIFICATIONS - A aplicação poderá receber e consultar notificações das transações que ela intermediou
+ * SEARCH_TRANSACTIONS - A aplicação poderá consultar as transações que ela intermediou
  * MANAGE_PAYMENT_PRE_APPROVALS - A aplicação poderá gerenciar e utilizar pré-aprovações de pagamentos
  * DIRECT_PAYMENT - A aplicação poderá gerenciar pagamentos via checkout transparente.
  */
