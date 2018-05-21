@@ -9,7 +9,7 @@ try {
         /** @var \PagSeguro\Domains\AccountCredentials | \PagSeguro\Domains\ApplicationCredentials $auth */
         $auth,
         /**
-         * Código que identifica a autorização a ser consultada/cancelada.
+         * Código que identifica a autorização a ser consultada.
          *
          * Presença: Obrigatória na consulta de uma autorização.
          * Tipo: Texto.
