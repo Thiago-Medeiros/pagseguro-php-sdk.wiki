@@ -129,7 +129,7 @@ $payment->setPreApproval()->setAmountPerPayment(PRE_APPROVAL_AMOUNT_PER_PAYMENT)
 $payment->setPreApproval()->setMaxAmountPerPeriod(PRE_APPROVAL__AMOUNT_PER_PERIOD);
 $payment->setPreApproval()->setPeriod(PRE_APPROVAL_PERIOD);
 $payment->setPreApproval()->setMaxTotalAmount(PRE_APPROVAL_MAX_TOTAL_AMOUNT);
-$payment->setPreApproval()->setInitialDate(PRE_APPROVAL_INTITIAL_DATE);
+$payment->setPreApproval()->setInitialDate(PRE_APPROVAL_INITIAL_DATE);
 $payment->setPreApproval()->setFinalDate(PRE_APPROVAL_FINAL_DATE);
 
 $payment->setReviewUrl($reviewUrl);
